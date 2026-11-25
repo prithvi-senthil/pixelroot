@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Company Blogs &amp; Industry Perspectives | PixelRoot Digital</title>
   <meta name="description" content="Technical SEO insights, Generative Engine Optimization research, and modern web engineering methodologies from PixelRoot Digital.">
+  <link rel="canonical" href="https://pixelroot.in/blogs">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -71,20 +72,76 @@
         </p>
       </div>
 
-      <!-- KNOWLEDGE TOPICS TICKER (Fills horizontal space & informs crawlers) -->
+      <!-- KNOWLEDGE TOPICS TICKER -->
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]">All Topics</span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] cursor-pointer">All Topics</span>
         <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer">Technical SEO</span>
         <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer">Generative AI Search</span>
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer">Content Strategy</span>
         <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer">Core Web Vitals</span>
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer">Meta &amp; CAPI Funnels</span>
       </div>
 
-      <!-- DYNAMIC BLOG GRID (Loaded via /api/blogs or frontend/assets/blog/*.json) -->
-      <div id="blog-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="col-span-full text-center py-16 text-sm text-[var(--muted)]">
-          Scanning knowledge base for articles...
-        </div>
+      <!-- BLOG GRID -->
+      <div id="blog-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: 2026 SEO, AEO & GEO Post -->
+        <article class="flex flex-col justify-between rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 hover:border-[var(--accent)] transition-all duration-300 group shadow-sm hover:shadow-xl hover:shadow-[var(--accent)]/5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-3 py-1 rounded-full font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--surface-2)] border border-[var(--border)]">
+                SEO &amp; GEO Strategy
+              </span>
+              <span class="text-[var(--muted)]">6 min read</span>
+            </div>
+
+            <h2 class="serif text-xl sm:text-2xl font-bold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+              <a href="/blog/future-of-seo-2026-aeo-geo.html">
+                The Future of SEO in 2026: Why Businesses Need AEO, GEO, and Traditional SEO Together
+              </a>
+            </h2>
+
+            <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed line-clamp-3">
+              Organic discovery has shifted beyond ten blue links. Discover how combining Traditional SEO, Answer Engine Optimisation, and Generative Engine Optimisation secures visibility across Google, ChatGPT, and Perplexity.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-[var(--border)] mt-6 flex items-center justify-between">
+            <span class="text-xs font-medium text-[var(--muted)]">PixelRoot Insights</span>
+            <a href="/blog/future-of-seo-2026-aeo-geo.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] group-hover:translate-x-1 transition-transform">
+              Read Article <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD 2: Content Strategy Post -->
+        <article class="flex flex-col justify-between rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-6 sm:p-8 hover:border-[var(--accent)] transition-all duration-300 group shadow-sm hover:shadow-xl hover:shadow-[var(--accent)]/5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-3 py-1 rounded-full font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--surface-2)] border border-[var(--border)]">
+                Content Strategy
+              </span>
+              <span class="text-[var(--muted)]">5 min read</span>
+            </div>
+
+            <h2 class="serif text-xl sm:text-2xl font-bold leading-snug text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+              <a href="/blog/struggling-with-content-strategy-solutions.html">
+                Struggling with Content? Here’s What Your Business Actually Needs to Do
+              </a>
+            </h2>
+
+            <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed line-clamp-3">
+              Struggling with low engagement and zero qualified leads? Learn why posting without an audience-backed blueprint fails and how to build a monthly content engine that converts.
+            </p>
+          </div>
+
+          <div class="pt-6 border-t border-[var(--border)] mt-6 flex items-center justify-between">
+            <span class="text-xs font-medium text-[var(--muted)]">PixelRoot Insights</span>
+            <a href="/blog/struggling-with-content-strategy-solutions.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] group-hover:translate-x-1 transition-transform">
+              Read Article <span>&rarr;</span>
+            </a>
+          </div>
+        </article>
+
       </div>
 
       <!-- NEWSLETTER / ADVISORY SUBSCRIPTION BANNER -->
