@@ -17,7 +17,12 @@
         "role": "Founder & Creative Growth Strategist",
         "bio": "Leads brand strategy, campaigns, content direction, and client partnerships — ensuring every brand voice feels authentic and memorable.",
         "initial": "S",
-        "skills": ["Brand Strategy", "Meta & Google Ads", "Content Direction", "Email Marketing"]
+        "skills": [
+          "Brand Strategy",
+          "Meta & Google Ads",
+          "Content Direction",
+          "Email Marketing"
+        ]
       },
       {
         "id": "prithvi",
@@ -25,34 +30,35 @@
         "role": "Co-Founder & Technical Lead",
         "bio": "Owns web architecture, UI design, hosting, technical SEO, analytics, and automation — making sure every digital experience is fast, reliable, and measurable.",
         "initial": "P",
-        "skills": ["Web Development", "UI/UX Design", "Technical SEO", "Analytics", "Automation", "DevOps"]
+        "skills": [
+          "Web Development",
+          "UI/UX Design",
+          "Technical SEO",
+          "Analytics",
+          "Automation",
+          "DevOps"
+        ]
       }
     ]
   },
   "blogs": [
     {
-      "title": "Demystifying Generative Engine Optimization (GEO)",
-      "company": "Search Engine Journal",
-      "category": "AI Search & AEO",
-      "excerpt": "A deep dive into how LLMs and conversational engines synthesize answers, crawl entities, and prioritize high-authority sources.",
-      "readTime": "6 min read",
-      "url": "https://www.searchenginejournal.com"
-    },
-    {
-      "title": "Mastering Core Web Vitals for Modern Web Applications",
-      "company": "Google Web Vitals",
-      "category": "Technical SEO",
-      "excerpt": "Learn how reducing layout shifts and optimizing interaction to next paint (INP) directly impacts search rankings and user retention.",
-      "readTime": "8 min read",
-      "url": "https://web.dev/vitals"
-    },
-    {
-      "title": "The Organic Content Playbook for Fast-Growing Startups",
-      "company": "HubSpot Marketing",
+      "title": "Struggling with Content? Here's What You Actually Need to Do!",
+      "company": "PixelRoot Insights",
       "category": "Content Strategy",
-      "excerpt": "Why intentional storytelling and structured intent-matching outperform high-volume generic content creation every single time.",
-      "readTime": "5 min read",
-      "url": "https://blog.hubspot.com/marketing"
+      "excerpt": "You begin a business and have a targeted customers watching your brand in social media platforms, still your brand has no proper engagement and conversions. Many businesses struggle with content, not because they lack ideas, but because they lack a proper content strategy.",
+      "readTime": "4 min read",
+      "url": "/assets/blogs/struggling-with-content-strategy.html",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "The Future of SEO in 2026: Why Businesses Need AEO, GEO and Traditional SEO Together",
+      "company": "PixelRoot Insights",
+      "category": "AI Search & AEO",
+      "excerpt": "In 2026, potential customers no longer rely on a single list of ten blue links to make purchasing decisions. Instead, they bounce fluidly between traditional search engines, direct voice and answer assistants, and conversational generative AI platforms.",
+      "readTime": "6 min read",
+      "url": "/assets/blogs/future-of-seo-2026-aeo-geo.html",
+      "date": "2026-11-28"
     }
   ]
 }

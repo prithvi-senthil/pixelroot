@@ -192,7 +192,7 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e)
 
 // --- DYNAMIC SITE DATA LOADER ---
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("/data.json")
+  fetch("/data.json", { cache: "no-store" })
     .then((response) => {
       if (!response.ok) {
         throw new Error(`Failed to load data.json: ${response.status} ${response.statusText}`);
@@ -236,13 +236,18 @@ function populateBlogs(blogs) {
 
     let url;
     try {
-      url = new URL(blog.url);
+      url = new URL(blog.url, window.location.origin);
     } catch (error) {
       console.error("Skipping blog entry with an invalid URL:", error);
       return;
     }
-    if (url.protocol !== "https:") {
+    const isInternal = url.origin === window.location.origin;
+    if (!isInternal && url.protocol !== "https:") {
       console.error("Skipping blog entry with a non-HTTPS URL:", blog.url);
+      return;
+    }
+    if (isInternal && !url.pathname.startsWith("/")) {
+      console.error("Skipping blog entry with an invalid internal path:", blog.url);
       return;
     }
 
@@ -295,15 +300,20 @@ function populateBlogs(blogs) {
 
     const resourceLabel = document.createElement("span");
     resourceLabel.className = "text-xs font-semibold text-[var(--muted)]";
-    resourceLabel.textContent = "External Resource";
+    resourceLabel.textContent = isInternal ? "PixelRoot Insights" : "External resource";
     footer.append(resourceLabel);
 
     const readLink = document.createElement("a");
     readLink.href = url.href;
-    readLink.target = "_blank";
-    readLink.rel = "noopener noreferrer";
+    if (isInternal) {
+      readLink.removeAttribute("target");
+      readLink.removeAttribute("rel");
+    } else {
+      readLink.target = "_blank";
+      readLink.rel = "noopener noreferrer";
+    }
     readLink.className = "inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline";
-    readLink.append(document.createTextNode("Read Article"));
+    readLink.append(document.createTextNode("Read article"));
 
     const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     arrow.setAttribute("width", "14");
@@ -453,7 +463,7 @@ function populateTeamSection(teamData) {
 
 // --- DYNAMIC FOOTER CONTACT LOADER ---
 async function loadContactTextFile() {
-  const response = await fetch("contact.txt");
+  const response = await fetch("/contact.txt");
   if (!response.ok) {
     throw new Error(`Failed to load contact.txt: ${response.status} ${response.statusText}`);
   }

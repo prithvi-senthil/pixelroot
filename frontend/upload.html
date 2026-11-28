@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publish a Blog Post | PixelRoot Digital</title>
+  <meta name="description" content="Upload a Word document to publish a new PixelRoot Digital blog post.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-[var(--bg)] text-[var(--text)] transition-colors duration-200">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-[var(--bg)]/80 border-b border-[var(--border)] py-4 px-6 sm:px-10 lg:px-16">
+    <div class="w-full max-w-[1600px] mx-auto flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3.5 group">
+        <img src="/assets/images/logo.jpeg" alt="PixelRoot Logo" class="w-12 h-12 md:w-14 md:h-14 rounded-2xl object-cover border-2 border-[var(--border)] shadow-lg shadow-[var(--accent)]/20 transition-transform group-hover:scale-105" />
+        <div class="flex items-baseline gap-2">
+          <span class="serif text-2xl md:text-3xl font-black tracking-tight text-[var(--text)]">PixelRoot</span>
+          <span class="text-[10px] md:text-xs font-black px-2 py-0.5 rounded-md bg-[var(--accent)] text-white tracking-widest uppercase">DIGITAL</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center space-x-10">
+        <a href="/services" class="text-sm font-semibold hover:text-[var(--accent)] transition-colors">Services</a>
+        <a href="/about" class="text-sm font-semibold hover:text-[var(--accent)] transition-colors">About</a>
+        <a href="/blogs" class="text-sm font-semibold hover:text-[var(--accent)] transition-colors">Blogs</a>
+        <a href="/contact" class="text-sm font-semibold hover:text-[var(--accent)] transition-colors">Contact Us</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="/contact" class="btn btn-primary hidden sm:inline-flex text-sm py-2.5 px-5">Request a Proposal</a>
+
+        <div class="theme-dropdown relative">
+          <button id="themeToggleBtn" class="btn btn-line !p-2.5 rounded-full" aria-label="Toggle theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <div id="themeMenu" class="theme-menu">
+            <button class="theme-option" data-value="light">☀️ Light</button>
+            <button class="theme-option" data-value="dark">🌙 Dark</button>
+            <button class="theme-option" data-value="system">💻 System</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-12 md:py-20 px-6 sm:px-10 lg:px-16 w-full">
+    <div class="w-full max-w-[1600px] mx-auto space-y-12">
+
+      <!-- HERO -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse"></span>
+          <span class="text-[11px] font-bold tracking-widest uppercase text-[var(--accent)]">Publishing Desk</span>
+        </div>
+        <h1 class="serif text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-[var(--text)]">
+          Publish a blog post
+        </h1>
+        <p class="text-sm md:text-base text-[var(--muted)] leading-relaxed">
+          Upload a Word document. We turn it into a formatted article and add it to the blog automatically.
+          No code, no copying and pasting.
+        </p>
+      </div>
+
+      <!-- FORM + GUIDANCE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- Left: Upload form -->
+        <div class="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-[var(--surface)]/90 backdrop-blur-xl border border-[var(--border)] shadow-xl shadow-[var(--accent)]/5 space-y-6">
+          <div class="space-y-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">New article</span>
+            <h2 class="serif text-2xl font-bold text-[var(--text)]">Upload your document</h2>
+            <p class="text-xs text-[var(--muted)]">The post goes live on the blog page as soon as you publish.</p>
+          </div>
+
+          <form id="uploadForm" method="post" enctype="multipart/form-data" class="space-y-5">
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text)] mb-1" for="blogTitle">Post title *</label>
+              <input type="text" id="blogTitle" name="title" required maxlength="160" placeholder="e.g. How Chennai startups can win AI search in 2026"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors">
+              <p class="text-[11px] text-[var(--muted)] mt-1">If your document starts with a Heading 1, we use that as the title instead.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-[var(--text)] mb-1" for="blogCategory">Category</label>
+                <select id="blogCategory" name="category"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors">
+                  <option value="Insights">Insights</option>
+                  <option value="Technical SEO">Technical SEO</option>
+                  <option value="AI Search &amp; AEO">AI Search &amp; AEO</option>
+                  <option value="Content Strategy">Content Strategy</option>
+                  <option value="Web Performance">Web Performance</option>
+                  <option value="Case Study">Case Study</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[var(--text)] mb-1" for="blogAuthor">Author / source</label>
+                <input type="text" id="blogAuthor" name="author" value="PixelRoot Insights" maxlength="120"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text)] mb-1" for="blogExcerpt">Short summary</label>
+              <textarea id="blogExcerpt" name="excerpt" rows="2" maxlength="300" placeholder="Optional. Shown on the blog card. We write one from your document if you leave this blank."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text)] mb-2" for="blogFile">Word document *</label>
+              <div id="dropZone" class="dropzone rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--surface-2)]/40 p-8 text-center">
+                <input type="file" id="blogFile" name="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only">
+                <label for="blogFile" class="cursor-pointer block">
+                  <span class="block text-sm font-bold text-[var(--text)]">Drop your .docx here, or click to choose</span>
+                  <span class="block text-xs text-[var(--muted)] mt-1">Word documents only · up to 8 MB</span>
+                </label>
+                <p id="fileName" class="text-xs font-semibold text-[var(--accent)] mt-3">No file selected</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text)] mb-1" for="blogPassword">Upload password <span class="font-normal text-[var(--muted)]">(only if your administrator set one)</span></label>
+              <input type="password" id="blogPassword" name="password" autocomplete="off" placeholder="Leave blank if no password is configured"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-sm text-[var(--text)] focus:border-[var(--accent)] focus:outline-none transition-colors">
+            </div>
+
+            <div id="uploadStatus" class="hidden text-xs font-semibold text-center py-3 px-4 rounded-xl" role="status" aria-live="polite"></div>
+
+            <button type="submit" id="uploadBtn"
+              class="w-full btn btn-primary text-xs sm:text-sm font-bold py-3 px-6 shadow-xl shadow-[var(--accent)]/20">
+              Publish post
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Guidance -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">What happens when you publish</span>
+            <h2 class="serif text-xl font-bold text-[var(--text)]">Three steps, no code</h2>
+
+            <div class="space-y-4 text-xs sm:text-sm text-[var(--muted)]">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs text-[var(--accent)] shrink-0">1</span>
+                <p><strong class="text-[var(--text)]">We read your document.</strong> Headings, paragraphs, bold, italics, links and lists are kept.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs text-[var(--accent-2)] shrink-0">2</span>
+                <p><strong class="text-[var(--text)]">We build the article page.</strong> It uses the same design, metadata and structured data as the rest of the blog.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-bold text-xs text-[var(--accent)] shrink-0">3</span>
+                <p><strong class="text-[var(--text)]">It appears on the blog.</strong> The new post is added to the top of the blog page immediately.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-3">
+            <h3 class="text-sm font-bold text-[var(--text)]">Formatting tips</h3>
+            <ul class="text-xs text-[var(--muted)] space-y-2 leading-relaxed">
+              <li>• Use <strong class="text-[var(--text)]">Heading 1</strong> for the post title and <strong class="text-[var(--text)]">Heading 2</strong> for sections.</li>
+              <li>• Use Word's bullet or number styles for lists.</li>
+              <li>• Bold, italics and http(s) links are kept.</li>
+              <li>• Images and tables are not imported yet; add them after publishing if needed.</li>
+              <li>• Keep the file under 8 MB and save it as <strong class="text-[var(--text)]">.docx</strong>, not .doc or .docm.</li>
+            </ul>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[var(--surface-2)]/50 border border-[var(--border)]">
+            <p class="text-xs text-[var(--muted)] leading-relaxed">
+              <strong class="text-[var(--text)]">Privacy:</strong> the document is converted on this server and is not sent to a third party.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[var(--border)] bg-[var(--surface)] py-12 px-6 sm:px-10 lg:px-16 mt-20">
+    <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="/assets/images/logo.jpeg" alt="PixelRoot Logo" class="w-10 h-10 rounded-xl object-cover border border-[var(--border)]">
+          <span class="serif text-2xl font-black">PixelRoot</span>
+        </div>
+        <p class="text-xs text-[var(--muted)] mt-3 leading-relaxed">Building digital foundations rooted in search performance, custom web engineering, and brand strategy.</p>
+        <div id="footer-social-container" class="flex items-center gap-3 pt-3"></div>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Pages</p>
+        <ul class="text-xs space-y-2 text-[var(--muted)]">
+          <li><a href="/services" class="hover:text-[var(--accent)] transition-colors">Services</a></li>
+          <li><a href="/about" class="hover:text-[var(--accent)] transition-colors">About Us</a></li>
+          <li><a href="/blogs" class="hover:text-[var(--accent)] transition-colors">Blogs</a></li>
+          <li><a href="/contact" class="hover:text-[var(--accent)] transition-colors">Contact Us</a></li>
+          <li><a href="/upload" class="hover:text-[var(--accent)] transition-colors">Publish a post</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text)]">Solutions</p>
+        <ul class="text-xs space-y-2 text-[var(--muted)]">
+          <li>Technical SEO Audits</li>
+          <li>Generative Engine Optimization (GEO)</li>
+          <li>Custom Web Architecture</li>
+          <li>Meta &amp; Google Ads</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-[var(--text)]">Get in Touch</p>
+        <ul id="footer-contact-container" class="text-xs space-y-2 text-[var(--muted)]"></ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/upload.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
